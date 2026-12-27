@@ -100,7 +100,7 @@ async function loadUploadedPictures(category, galleryId, altText) {
             return;
         }
 
-        images.forEach(imageInfo => {
+        images.slice().reverse().forEach(imageInfo => {
             const item = document.createElement("div");
             item.className = "gallery-item";
 
@@ -108,7 +108,7 @@ async function loadUploadedPictures(category, galleryId, altText) {
             image.alt = altText;
             image.loading = "lazy";
             item.appendChild(image);
-            gallery.appendChild(item);
+            gallery.prepend(item);
             loadImageWithRetry(image, imageInfo.url, () => {
                 console.error("Could not load image after retries:", imageInfo.url);
                 image.style.display = "none";

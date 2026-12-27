@@ -100,7 +100,7 @@ public class ImageService {
                         SELECT filename
                         FROM uploaded_images
                         WHERE category = ?
-                        ORDER BY created_at, filename
+                        ORDER BY created_at DESC, filename DESC
                         """,
                 (resultSet, rowNumber) -> new ImageInfo(
                         resultSet.getString("filename"),
